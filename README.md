@@ -1,159 +1,336 @@
 # Niu Tao
 
+**真实与仿真环境中的遥操作、机器人学习与操作。**
 **Teleoperation, robot learning and manipulation in real and simulated environments.**
 
-I build the connection between human demonstrations and robot behavior: calibrated teleoperation, traceable data pipelines, IL/VLA policy training and deployment, visual target selection, and simulation/data foundations.
+我围绕人类示范与机器人执行之间的连接开展项目：从遥操作和同步数据采集，到 IL／VLA 策略适配、感知增强、几何教师与仿真基础。
 
-[Email](mailto:18896938258@163.com) · [Personal website](https://nnnn251111.github.io/) · [GitHub projects](https://github.com/nnnn251111?tab=repositories)
+I build the connection between human demonstrations and robot execution: teleoperation and synchronized data, IL/VLA adaptation, perception enhancement, geometry teachers and simulation foundations.
 
-## Research & engineering
+[个人网站 / Website](https://nnnn251111.github.io/) · [邮箱 / Email](mailto:18896938258@163.com) · [GitHub](https://github.com/nnnn251111?tab=repositories)
 
-| Project | Focus & contribution |
+## 项目 / Projects
+
+| 项目 / Project | 定位与主要工作 / Focus & contribution |
 | --- | --- |
-| **[R1Arm Teleoperation](https://github.com/unitreerobotics/R1-7A)** | A shared single- and dual-arm workflow for controlling R1Arm, collecting synchronized demonstrations and replaying recorded motion. **Key work:** Developed robot-specific teleoperation, recording and replay workflows around PICO/XR inputs, multi-camera observations, calibrated joint mappings and hardware diagnostics. |
-| **[R1Arm IL and VLA Policy Training & Deployment](https://github.com/nnnn251111/r1arm-policy-learning)** | R1Arm-specific data conversion, training configurations and deployment adapters for imitation-learning and vision-language-action policies. **Key work:** Built the R1Arm data and deployment interfaces: camera/state/action mappings, strict dataset conversion, π0.5 delta-action conventions and ACT/π0.5 execution adapters. General model implementations are reused from compatible upstream versions. |
-| **[QSπ — Target-Aware Manipulation](https://github.com/nnnn251111/QSpi)** | Target selection and tracking for a small round red apple among snake-apple and tomato distractors, paired with π0.5 policy learning and continuous-execution tooling. **Key work:** Integrated SAM3 candidate generation, fine-tuned Qwen3-VL candidate-ID selection, forward tracking and shared train/deploy image preprocessing. Added a separate RGB-policy legacy/async/guided-RTC comparison and logging path. |
-| **[LingBot Geometry-Aware Manipulation](https://github.com/nnnn251111/r1arm-lingbot)** | A teacher-assisted LingBot-VLA training workflow for placing an eyebrow pencil into the second tier of a transparent acrylic box. **Key work:** Prepared the R1Arm slot/camera mapping, final-motor-target data contract, LoRA/FSDP recipe, learning-rate checks and adapter-reload validation. Built an independent frozen MoGe-2 + LingBot-Depth-v0.5 depth-analysis path. |
-| **[SIM-VLA-RUA](https://github.com/nnnn251111/SIM-VLA-RUA)** | Scene reconstruction, dataset preparation and coordinate calibration for Panda manipulation, with VLA baselines and RUA as the next research stages. **Key work:** Audited selected LIBERO data, reconstructed embedded source scenes, resolved assets and compared source/ManiSkill Panda TCP kinematics. Prepared collection and export entry points without treating source reconstruction as a completed simulator migration. |
+| **[MotionBridge](https://github.com/unitreerobotics/R1-7A)**<br>从人类动作到机器人示范<br>Human motion to robot demonstrations | 面向 R1Arm 单／双臂操作，连接 XR 人体输入、约束运动学、平滑控制与同步示范数据，构建机器人学习的数据入口。<br><br>A single- and dual-arm R1Arm workflow connecting XR input, constrained kinematics, smooth control and synchronized demonstrations for robot learning.<br><br>**关键工作：贯通 PICO／XRoboToolkit、Placo QP IK、DLS 回退、中层轨迹整形与底层电机执行。**<br>Key work: integrate PICO/XRoboToolkit, Placo QP IK, DLS fallback, intermediate trajectory shaping and low-level motor execution. |
+| **[PolicyFoundry](https://github.com/nnnn251111/r1arm-policy-learning)**<br>从示范到具身策略<br>Demonstrations to embodied policies | 围绕 IL 与 VLA 构建 R1Arm 数据适配、训练微调与真机部署流程，以 ACT、Diffusion Policy 和 π 系列等为方法实例，覆盖从基础操作到复杂物体干扰的场景。<br><br>An R1Arm adaptation, fine-tuning and real-robot deployment workflow for IL and VLA, using methods such as ACT, Diffusion Policy and the π family across progressively harder manipulation scenes.<br><br>**关键工作：统一数据与动作语义，对齐模型观测和动作分块，并通过异步推理与 RTC 改善执行连续性。**<br>Key work: preserve data/action semantics, align observations and action chunks, and improve execution continuity through asynchronous inference and RTC. |
+| **[QSπ](https://github.com/nnnn251111/QSpi)**<br>语义锚定的机器人操作<br>Semantically grounded manipulation | 将任务语义转化为可跟踪的目标身份，通过候选分割、视觉语言选择与一致的视觉预处理，帮助策略在相似物体干扰下关注指定对象。<br><br>Turn task semantics into a trackable object identity through candidate segmentation, vision-language selection and consistent visual preprocessing for manipulation among similar-looking distractors.<br><br>**关键工作：SAM3 → Qwen3-VL 候选 ID 选择 → SAM3 跟踪 → 前景保留／背景压暗 → π₀.₅ 执行。**<br>Key work: SAM3 → Qwen3-VL candidate-ID selection → SAM3 tracking → foreground preservation/background dimming → π₀.₅ execution. |
+| **[GeoBridge](https://github.com/nnnn251111/r1arm-lingbot)**<br>几何教师辅助的操作学习<br>Geometry-guided manipulation learning<br>**未完待续 / To be continued** | 面向将眉笔放入透明亚克力盒第二层的操作任务，开展 LingBot-VLA v2 的 R1Arm 适配与教师辅助训练，并建立独立的深度估计及细化分析链路。<br><br>Adapt LingBot-VLA v2 to R1Arm for placing an eyebrow pencil into the second tier of a transparent acrylic box, with teacher-assisted training and an independent depth-estimation/refinement workflow.<br><br>**关键工作：机器人与相机映射、LoRA／FSDP、既有几何／视频教师蒸馏，以及冻结 MoGe-2 → LingBot-Depth-v0.5 分析。**<br>Key work: embodiment/camera mapping, LoRA/FSDP, existing geometry/video distillation, and frozen MoGe-2 → LingBot-Depth-v0.5 analysis. |
+| **[SimFoundry](https://github.com/nnnn251111/SIM-VLA-RUA)**<br>面向策略学习的仿真基础<br>Simulation foundations for policy learning<br>**未完待续 / To be continued** | 围绕 SIM-VLA-RUA 建立 LIBERO 源场景重建、资产解析、Panda 坐标标定与采集导出基础，为仿真中的 IL／VLA 基线及后续 RUA 尝试准备环境和数据。<br><br>Build LIBERO source-scene reconstruction, asset resolution, Panda frame calibration and collection/export foundations in SIM-VLA-RUA for simulation IL/VLA baselines and later RUA studies.<br><br>**关键工作：保留源任务、动作与坐标语义，将场景重建、可执行迁移、策略训练和 RUA 评估分阶段推进。**<br>Key work: preserve source task, action and frame semantics while staging reconstruction, executable migration, policy training and RUA evaluation. |
 
-![Connected technical workflow](assets/diagrams/overview.png)
+## 整体路线 / Connected workflow
 
-## Selected project details
+![整体技术路线 / Connected technical workflow](assets/diagrams/overview.png)
 
-### [R1Arm: teleoperation to demonstrations](https://github.com/unitreerobotics/R1-7A)
+### MotionBridge — 从人类动作到机器人示范
+*Human motion to robot demonstrations*
 
-Reliable robot learning starts before a model is trained. The demonstration pipeline must preserve the relationship between what the operator intended, what the controller commanded and what the robot actually measured.
+面向 R1Arm 单／双臂操作，连接 XR 人体输入、约束运动学、平滑控制与同步示范数据，构建机器人学习的数据入口。
 
-**Contribution.** Developed robot-specific teleoperation, recording and replay workflows around PICO/XR inputs, multi-camera observations, calibrated joint mappings and hardware diagnostics.
+A single- and dual-arm R1Arm workflow connecting XR input, constrained kinematics, smooth control and synchronized demonstrations for robot learning.
 
-**Technical emphasis.** The data contract is part of the controller: intent, final command and measured state are recorded separately.
+**关键工作：贯通 PICO／XRoboToolkit、Placo QP IK、DLS 回退、中层轨迹整形与底层电机执行。**
+
+Key work: integrate PICO/XRoboToolkit, Placo QP IK, DLS fallback, intermediate trajectory shaping and low-level motor execution.
+
+![MotionBridge 中英文技术路线 / Bilingual technical route](assets/diagrams/teleoperation.png)
 
 <details>
-<summary>Technical route and current scope</summary>
+<summary>技术方案与关键实现 / Technical approach & key implementation</summary>
 
-![R1Arm Teleoperation technical route](assets/diagrams/teleoperation.png)
+**相对运动映射与约束逆运动学 / Relative mapping & constrained IK**
 
-- **Relative XR control:** PICO/XR controller motion is anchored relative to an engaged reference pose and mapped into the robot frame. Inverse kinematics produces joint-space intent; single-arm and dual-arm modes share the recording and robot interfaces. The development work includes a Placo baseline and an experimental CasADi/IPOPT constrained-IK route.
-- **Timing and label semantics:** The R1Arm learning pipeline records observations on a 30 Hz timeline while control runs at 90 Hz. Measured joint/gripper state remains distinct from commanded action. Recording versions retain diagnostic fields so q_purpose, final motor targets and measured feedback can be checked rather than treated as aliases.
-- **Calibrated physical execution:** Per-arm zero calibration, model/SDK coordinate conventions and gripper units are part of the hardware contract. Communication prechecks, feedback freshness, bounded commands and explicit motion confirmation remain in the execution path.
-- **Record, inspect, replay:** MCAP captures multi-camera images, measured state, commanded action and timing/diagnostic information. Offline inspection and simulation replay help check a recording before an explicitly enabled physical replay. Pause boundaries remain separate segments instead of silently joining unrelated actions.
+以使能时刻的手柄参考位姿为锚点，将 PICO／XRoboToolkit 的相对运动映射到机器人坐标系。通过 Placo QP IK 求解关节目标，并保留 DLS 回退路径，兼顾可达性、关节限位与连续操作。单臂与双臂共用采集与控制约定。
 
-**Current scope.** The public R1-7A project provides single/dual-arm teleoperation, recording and replay entry points. Physical operation depends on the installed SDK, camera roles and calibration for the actual rig; a source release does not establish performance for another robot.
+Anchor controller motion to the reference pose at engagement and map relative PICO/XRoboToolkit motion into robot coordinates. Placo QP IK produces joint targets with a DLS fallback, accounting for reachability, joint limits and continuity. Single- and dual-arm modes share data and control conventions.
 
-**Further experiments.** Extend repeatable timing and tracking diagnostics across collection sessions. Evaluate constrained-IK behavior under matched operator motions and controller settings.
+**连接 IK 与电机的轨迹整形 / Trajectory shaping between IK & motors**
+
+中层结合位置反馈、速度阻尼、速度／加速度约束及 jerk 平滑，将离散 IK 目标转为连续电机指令。联调底层 MIT 控制、重力前馈与限位保护，保留标定、反馈新鲜度和通信检查，避免将模型目标直接当作无约束电机指令。
+
+The intermediate layer combines position feedback, velocity damping, velocity/acceleration constraints and jerk smoothing to turn discrete IK targets into continuous motor commands. Integration includes MIT control, gravity feedforward and limit protection, with calibration, feedback-freshness and communication checks.
+
+**动作、状态与时间对齐 / Action, state & time alignment**
+
+区分测量状态 q_measured、控制目标 q_purpose 与最终电机目标 q_motor_target；按采集版本明确动作标签，避免混用。策略／记录按 30 Hz 时间线组织，底层控制为 90 Hz，同时记录相机角色、夹爪单位与时间戳，服务后续 IL／VLA 数据转换。
+
+Keep measured state q_measured, intended targets q_purpose and final motor targets q_motor_target distinct; action labels follow the recording version. Policy/recording uses a 30 Hz timeline with 90 Hz control. Camera roles, gripper units and timestamps support subsequent IL/VLA dataset conversion.
+
+**同步采集与分级回放 / Synchronized recording & staged replay**
+
+搭建 action／state 与多相机 RGB 的 MCAP 录制链路，保留诊断字段与暂停边界。通过离线检查、仿真回放及显式启用的真机回放验证数据与执行链路；数据可读性与机器人任务成功分别评估。
+
+Record action/state and multi-camera RGB in MCAP with diagnostics and explicit pause boundaries. Offline inspection, simulation replay and explicitly enabled physical replay validate the data and execution path; readable data and task success are assessed separately.
 
 </details>
 
-[Code](https://github.com/unitreerobotics/R1-7A) · [Technical overview](https://nnnn251111.github.io/projects/teleoperation.html)
+**当前进展与结果口径 / Current progress & result scope**
 
-### [ACT & π0.5: demonstrations to manipulation](https://github.com/nnnn251111/r1arm-policy-learning)
+已记录的实验结果：XR 数据从主机接收到电机指令发送完成的延迟 P95 为 24.24 ms；关节指令与实际反馈的单关节绝对跟踪误差 RMS 为 2.30°。这些指标对应当时的测试链路与配置，不代表相机到动作的端到端延迟，也不作为所有工况的保证。
 
-The central engineering problem is preserving one robot meaning across recording, dataset conversion, model transforms and live execution. A tensor with the right shape is only useful when its joints, cameras, units and timing still mean the same thing.
+Recorded experimental results: P95 latency of 24.24 ms from host receipt of XR data to completed motor-command transmission; RMS of per-joint absolute command-to-feedback tracking error of 2.30°. These describe the tested setup, not camera-to-action latency or a guarantee across operating conditions.
 
-**Contribution.** Built the R1Arm data and deployment interfaces: camera/state/action mappings, strict dataset conversion, π0.5 delta-action conventions and ACT/π0.5 execution adapters. General model implementations are reused from compatible upstream versions.
+**后续尝试 / Further experiments**
 
-**Technical emphasis.** Preserve physical semantics end to end: camera roles, joint order, gripper units, transforms and time alignment.
+在固定控制参数和操作动作下扩展延迟、跟踪与异常恢复对照，完善跨场景示范质量评估。
+
+Extend latency, tracking and recovery comparisons under matched control settings and operator motion, and assess demonstration quality across scenes.
+
+[代码 / Code](https://github.com/unitreerobotics/R1-7A) · [技术介绍 / Technical overview](https://nnnn251111.github.io/projects/teleoperation.html)
+
+### PolicyFoundry — 从示范到具身策略
+*Demonstrations to embodied policies*
+
+围绕 IL 与 VLA 构建 R1Arm 数据适配、训练微调与真机部署流程，以 ACT、Diffusion Policy 和 π 系列等为方法实例，覆盖从基础操作到复杂物体干扰的场景。
+
+An R1Arm adaptation, fine-tuning and real-robot deployment workflow for IL and VLA, using methods such as ACT, Diffusion Policy and the π family across progressively harder manipulation scenes.
+
+**关键工作：统一数据与动作语义，对齐模型观测和动作分块，并通过异步推理与 RTC 改善执行连续性。**
+
+Key work: preserve data/action semantics, align observations and action chunks, and improve execution continuity through asynchronous inference and RTC.
+
+![PolicyFoundry 中英文技术路线 / Bilingual technical route](assets/diagrams/policy-learning.png)
 
 <details>
-<summary>Technical route and current scope</summary>
+<summary>技术方案与关键实现 / Technical approach & key implementation</summary>
 
-![R1Arm IL and VLA Policy Training & Deployment technical route](assets/diagrams/policy-learning.png)
+**以 IL／VLA 为主线的方法适配 / IL/VLA adaptation across policy families**
 
-- **One explicit robot contract:** Single-right-arm policies use 8 dimensions: seven joints and one gripper. Dual-arm policies use 16 dimensions in right-arm-first order, with three camera roles. Separate presets prevent accidental reuse of normalization or camera mappings across embodiments.
-- **ACT and π0.5 use different transforms:** ACT operates on native absolute joint targets. The π0.5 transform converts joint targets to deltas relative to observed state, while keeping the gripper dimensions absolute. Inference reconstructs physical absolute targets before robot execution; normalization is computed after the training transform.
-- **Upstream models, focused adaptations:** Compatible OpenPI and LeRobot sources supply the generic architectures and trainers. The project keeps robot-specific converters, training recipes, mapping modules and small integration patches. Pinned revisions make the dependency boundary explicit.
-- **Train, inspect, deploy:** ACT and π0.5 have dedicated deployment entry points, with offline data/checkpoint inspection separated from hardware execution. The robot runtime validates observations and actions, keeps low-level protection and records predictions, issued targets and feedback for diagnosis.
+基于 LeRobot／OpenPI 开展模仿学习与 VLA 的数据适配、训练及部署，以 ACT、Diffusion Policy、π 系列为具体实例；根据模型和实验配置采用全量或 LoRA 微调。通用架构、训练器与基础实现沿用兼容的上游版本，仓库聚焦 R1Arm 特有的转换、配置和部署适配。
 
-**Current scope.** The source work includes conversion checks, ACT smoke training and π0.5 mapping/normalization checks. The publication uses an upstream ACT trainer; matched long-run training and task-level success rates across all scenes are not claimed here.
+Use LeRobot/OpenPI for IL and VLA data adaptation, training and deployment, with ACT, Diffusion Policy and the π family as concrete examples. Full or LoRA fine-tuning is selected per model and experiment. Compatible upstream implementations provide generic architectures and trainers; the repository focuses on R1Arm converters, configurations and deployment adapters.
 
-**Further experiments.** Run matched ACT and π0.5 evaluations with fixed task splits and controller settings. Document task-level success, failure recovery and deployment timing for the three scene families.
+**机器人数据与动作表征 / Robot data & action representation**
+
+明确单臂 8 维、双臂 16 维的关节及夹爪排列，独立配置相机角色、单位、归一化与缺失模态。不同策略遵循各自训练变换：例如 ACT 使用绝对目标，当前 π₀.₅ 适配将关节目标转为相对观测状态的增量、保留夹爪绝对量，并在推理端还原绝对目标。
+
+Define joint/gripper ordering for 8-D single-arm and 16-D dual-arm observations/actions, with explicit camera roles, units, normalization and missing modalities. Transforms follow the policy recipe: ACT uses absolute targets; the current π₀.₅ adapter makes joint targets state-relative while keeping grippers absolute, then reconstructs absolute targets at inference.
+
+**从基础操作到物体干扰 / Progressively harder manipulation scenes**
+
+实验场景由抓取放置扩展到叠毛巾，再到存在易混淆物体的多目标操作。相应地检查示范覆盖、任务指令、视觉输入、动作时间对齐和推理输出，使场景难度的提升能对应到可诊断的数据与模型变化。
+
+Scenes progress from pick and place to towel folding and manipulation among visually confusing objects. Demonstration coverage, instructions, visual inputs, action timing and predictions are inspected so changes in difficulty can be traced to data and model behavior.
+
+**异步推理与 RTC 实时分块 / Asynchronous inference & real-time chunking**
+
+对齐观测采样、推理返回与动作队列消费的时间关系；异步推理减少等待，RTC 以已承诺动作前缀引导新动作块，处理推理延迟与分块衔接。具体实现及 legacy／async／guided-RTC 对照工具位于 QSπ 部署代码，项目间说明保持一致，分割输入路线与 RGB RTC 路线分别验证。
+
+Align observation sampling, inference completion and action-queue consumption. Async inference reduces waiting; RTC guides new chunks with the committed action prefix to handle inference delay and chunk transitions. Implementations and legacy/async/guided-RTC tools live in the QSπ deployment code. Segmented-input and RGB RTC routes retain separate validation scopes.
+
+**部署校验与诊断闭环 / Deployment checks & diagnostic feedback**
+
+部署端检查数据契约、观测形状、动作范围、反馈新鲜度及队列状态，保留底层保护。记录策略输出、发送目标与实测反馈，以区分模型问题、分块衔接问题和控制跟踪问题。离线对照、模型服务测试和真机任务评估分别记录。
+
+Validate contracts, observation shapes, action bounds, feedback freshness and queue state while retaining low-level protections. Log predictions, issued targets and measured feedback to distinguish policy, chunk-transition and tracking issues. Keep offline comparisons, model-service tests and physical task evaluation separate.
 
 </details>
 
-[Code](https://github.com/nnnn251111/r1arm-policy-learning) · [Technical overview](https://nnnn251111.github.io/projects/policy-learning.html)
+**当前进展与结果口径 / Current progress & result scope**
 
-### [QSπ: select the right object, keep moving](https://github.com/nnnn251111/QSpi)
+已记录实验：在同观测离线对照中，RTC 相关策略目标的 jerk RMS 降低 9.4%。这是策略目标平滑性的对照指标，不等同于真机反馈 jerk、任务成功率或所有策略的提升；各模型的训练与真机验证范围按对应实验记录说明。
 
-Similar-looking objects expose a gap between a task instruction and the pixels a policy attends to. QSπ makes target selection explicit, preserves that identity over time and uses the same visual transformation during policy training and deployment.
+A recorded experiment shows a 9.4% reduction in policy-target jerk RMS in a matched-observation offline comparison involving RTC. This measures target smoothness, not measured robot jerk, task success or a universal improvement across policies. Training and physical-validation scope remains experiment-specific.
 
-**Contribution.** Integrated SAM3 candidate generation, fine-tuned Qwen3-VL candidate-ID selection, forward tracking and shared train/deploy image preprocessing. Added a separate RGB-policy legacy/async/guided-RTC comparison and logging path.
+**后续尝试 / Further experiments**
 
-**Technical emphasis.** Target identity must stay causal, and the policy must see the same visual preprocessing at training and deployment.
+固定数据划分、控制参数与评估预算，补充不同 IL／VLA 策略的任务成功、执行延迟及失败恢复对照。
+
+Compare IL/VLA policies with fixed data splits, control settings and evaluation budgets, including task success, latency and failure recovery.
+
+[代码 / Code](https://github.com/nnnn251111/r1arm-policy-learning) · [技术介绍 / Technical overview](https://nnnn251111.github.io/projects/policy-learning.html)
+
+### QSπ — 语义锚定的机器人操作
+*Semantically grounded manipulation*
+
+将任务语义转化为可跟踪的目标身份，通过候选分割、视觉语言选择与一致的视觉预处理，帮助策略在相似物体干扰下关注指定对象。
+
+Turn task semantics into a trackable object identity through candidate segmentation, vision-language selection and consistent visual preprocessing for manipulation among similar-looking distractors.
+
+**关键工作：SAM3 → Qwen3-VL 候选 ID 选择 → SAM3 跟踪 → 前景保留／背景压暗 → π₀.₅ 执行。**
+
+Key work: SAM3 → Qwen3-VL candidate-ID selection → SAM3 tracking → foreground preservation/background dimming → π₀.₅ execution.
+
+![QSπ 中英文技术路线 / Bilingual technical route](assets/diagrams/qspi.png)
 
 <details>
-<summary>Technical route and current scope</summary>
+<summary>技术方案与关键实现 / Technical approach & key implementation</summary>
 
-![QSπ — Target-Aware Manipulation technical route](assets/diagrams/qspi.png)
+**从候选区域到明确目标身份 / From candidate regions to target identity**
 
-- **SAM → Qwen → SAM:** SAM3 proposes apple and black-plate candidates. Qwen3-VL-4B compares the candidates using the task and target reference, returning instance IDs rather than an unconstrained pixel location. Frozen SAM3 then tracks the selected target and destination forward, with visibility and unique-reassociation checks.
-- **Foreground-preserving visual input:** The head view keeps the target and destination pixels unchanged and multiplies the background by 0.1. The right-wrist view remains original RGB. The same paint/preprocessing implementation is shared by dataset preparation and live inference; a recipe fingerprint checks compatibility with the checkpoint.
-- **Causal selection, offline teachers:** Terminal-state identity and teacher tracking support offline labels and auditing. Future observations are not provided to the deployed first-frame selector. Segmented observations update at 2 Hz, while predicted action chunks retain 50 steps on a 30 Hz timeline and the controller runs at 90 Hz.
-- **A separate RGB RTC comparison:** The RGB-policy route compares synchronous chunks, ordinary asynchronous execution and guided real-time chunking. RTC guides new chunks using the committed action prefix to account for inference delay. The existing segmented deployment uses a 15-step async cadence; the RGB RTC baseline uses its own 10-step replanning contract. Their combination remains an additional experiment.
-- **Reject uncertain or stale execution:** Frontend initialization acknowledges readiness without returning actions; inference then uses a fresh observation. Lost identity, mismatched preprocessing, invalid actions, transport failure, stale responses and queue underruns remain reasons to stop rather than replay old commands indefinitely.
+面向“小圆红苹果”等易被蛇果、番茄干扰的目标，先用 SAM3 提出苹果与黑盘候选，再由任务指令和目标参考图驱动 Qwen3-VL 选择候选 ID。对 Qwen3-VL-4B 候选选择器进行 LoRA 微调，将辨识结果约束为实例身份，便于审计与后续跟踪。
 
-**Current scope.** Source checks cover candidate selection/tracking, prepared RGB integrity and train/deploy preprocessing. RTC includes offline and no-hardware service-path checks. These establish component behavior, not a paired real-robot task-success improvement or unseen-scene recognition accuracy.
+For a small round red apple among snake-apple and tomato distractors, SAM3 proposes apple and black-plate candidates. Task instructions and a target reference guide Qwen3-VL candidate-ID selection. LoRA fine-tuning of Qwen3-VL-4B constrains the decision to instance identity for auditing and tracking.
 
-**Further experiments.** Measure target-selection accuracy separately from complete grasp-and-place success. Run matched legacy/async/RTC robot trials and evaluate a combined segmented-policy + RTC route after validating cadence and contracts.
+**动态跟踪与训练部署一致性 / Tracking & train/deploy consistency**
+
+SAM3 前向跟踪选中目标和目的地，检查可见性与重关联唯一性。头部图像保留目标及目的地像素，将背景亮度乘以 0.1，腕部相机保持原始 RGB。数据构建与部署共享预处理实现，并检查配方指纹及 checkpoint 契约。
+
+SAM3 tracks the selected target and destination forward with visibility and unique-reassociation checks. Preserve target/destination pixels in the head view and multiply background brightness by 0.1; keep wrist RGB unchanged. Dataset preparation and deployment share preprocessing, recipe fingerprints and checkpoint-contract checks.
+
+**终态教师监督与因果部署 / Terminal-state teachers & causal deployment**
+
+利用逆向 episode 与演示终态信息构建离线教师标签，帮助确定目标身份和跟踪监督。部署端仅使用首帧、任务指令与可用参考信息完成选择，不将未来观测泄漏给在线选择器；教师监督与在线输入的边界保持明确。
+
+Use reverse-episode and terminal-state information to build offline teacher labels for identity and tracking. At deployment, selection uses the initial frame, task and available reference information; future observations are not supplied to the online selector. Teacher supervision and online inputs remain distinct.
+
+**分割策略与执行时间约定 / Segmented policy & execution timing**
+
+当前分割观测按 2 Hz 更新，动作块为 30 Hz 时间线上的 50 步，底层控制为 90 Hz，分割异步部署使用 15 步执行节奏。低频视觉更新与连续控制分别管理，并在丢失身份、预处理不匹配、动作无效或队列失效时停止。
+
+Segmented observations update at 2 Hz; chunks contain 50 steps on a 30 Hz policy timeline, with 90 Hz low-level control and a 15-step segmented async cadence. Manage visual updates separately from continuous control, stopping for identity loss, preprocessing mismatch, invalid actions or queue failure.
+
+**独立的 RGB RTC 对照路线 / Separate RGB RTC comparison route**
+
+代码还提供 RGB 策略下同步、普通异步与 guided-RTC 的日志对照，使用独立的 10 步重规划约定。RTC 通过已承诺前缀处理推理延迟；分割感知路线与 RTC 的组合仍需进一步实验，不能直接视为已验证的统一部署方案。
+
+The code also compares synchronous, ordinary async and guided-RTC RGB-policy execution with a separate 10-step replanning contract. RTC uses committed prefixes to handle inference delay. Combining the segmented frontend with RTC remains an additional experiment rather than an already validated unified deployment.
 
 </details>
 
-[Code](https://github.com/nnnn251111/QSpi) · [Technical overview](https://nnnn251111.github.io/projects/qspi.html)
+**当前进展与结果口径 / Current progress & result scope**
 
-### [LingBot: geometry for transparent-object tasks](https://github.com/nnnn251111/r1arm-lingbot)
+已构建候选选择、跟踪、离线监督、训练预处理与部署工具链；展示重点是目标身份与输入契约的可诊断性。实际任务成功率以及分割前端与 RTC 的联合收益需独立评估，当前不作量化声明。
 
-Transparent structures are difficult visual targets, but a compelling depth visualization alone does not show that a policy learned useful geometry. This project separates the model’s existing teacher-assisted training route from an independent depth-analysis route.
+Candidate selection, tracking, offline supervision, training preprocessing and deployment tooling are implemented. The emphasis is diagnosable target identity and input contracts. Physical task success and joint benefits from segmented perception plus RTC require separate evaluation and are not quantified here.
 
-**Contribution.** Prepared the R1Arm slot/camera mapping, final-motor-target data contract, LoRA/FSDP recipe, learning-rate checks and adapter-reload validation. Built an independent frozen MoGe-2 + LingBot-Depth-v0.5 depth-analysis path.
+**后续尝试 / Further experiments**
 
-**Technical emphasis.** Keep the original training teacher distinct from independent depth refinement; measure policy benefit before claiming it.
+在相似物体、遮挡和重关联场景下对照目标选择、跟踪与策略执行，再评估分割输入与 RTC 的联合方案。
+
+Evaluate selection, tracking and execution under similar-object distractors, occlusion and reassociation, then study segmented-input integration with RTC.
+
+[代码 / Code](https://github.com/nnnn251111/QSpi) · [技术介绍 / Technical overview](https://nnnn251111.github.io/projects/qspi.html)
+
+### GeoBridge — 几何教师辅助的操作学习
+*Geometry-guided manipulation learning*
+
+面向将眉笔放入透明亚克力盒第二层的操作任务，开展 LingBot-VLA v2 的 R1Arm 适配与教师辅助训练，并建立独立的深度估计及细化分析链路。
+
+Adapt LingBot-VLA v2 to R1Arm for placing an eyebrow pencil into the second tier of a transparent acrylic box, with teacher-assisted training and an independent depth-estimation/refinement workflow.
+
+**关键工作：机器人与相机映射、LoRA／FSDP、既有几何／视频教师蒸馏，以及冻结 MoGe-2 → LingBot-Depth-v0.5 分析。**
+
+Key work: embodiment/camera mapping, LoRA/FSDP, existing geometry/video distillation, and frozen MoGe-2 → LingBot-Depth-v0.5 analysis.
+
+![GeoBridge 中英文技术路线 / Bilingual technical route](assets/diagrams/lingbot.png)
 
 <details>
-<summary>Technical route and current scope</summary>
+<summary>技术方案与关键实现 / Technical approach & key implementation</summary>
 
-![LingBot Geometry-Aware Manipulation technical route](assets/diagrams/lingbot.png)
+**透明任务的数据审计 / Data auditing for transparent-scene tasks**
 
-- **Audited R1Arm demonstrations:** The source task contains 30 episodes and 14,262 frames at 30 Hz. State uses measured joints/gripper, and action uses q_motor_target plus hand_cmd. Full scalar parity and sampled image decoding were checked; the recorded outcome field is unknown, so integrity is not automatically labeled task success.
-- **Robot slots and camera roles:** Seven right-arm joints and the gripper map into the LingBot embodiment slots. Head RGB maps to camera_top and the right wrist to camera_wrist_right; missing views and unrecorded degrees of freedom remain masked instead of invented.
-- **Existing geometry/video distillation:** The current recipe keeps the original LingBot-VLA frozen geometry and video teachers. LoRA adapts attention layers while selected router weights remain trainable. The prepared two-GPU FSDP recipe uses rank 16 / alpha 32, with short-run teacher-loss and exact adapter-reload checks.
-- **Independent depth analysis:** Frozen MoGe-2 estimates a depth prior and LingBot-Depth-v0.5 refines it for head/wrist comparison. These are model estimates, not calibrated transparent-surface ground truth. The independent v0.5 result does not replace the original training teacher and is not currently an action-policy input.
+整理 30 条示范、14,262 帧的 30 Hz 数据，使用实测关节／夹爪状态，以及 q_motor_target 与 hand_cmd 动作标签。检查标量一致性和图像解码，将数据完整性、训练可用性与实际任务成功分开判断。
 
-**Current scope.** Completed work emphasizes data auditing, training preparation, short runs, learning-rate parity and exact reload of 612 adapter tensors. No converged policy result or transparent-target physical success rate is claimed in this presentation.
+Audit 30 demonstrations and 14,262 frames at 30 Hz, using measured joint/gripper state and q_motor_target plus hand_cmd action labels. Check scalar parity and image decoding, separating integrity, training usability and task success.
 
-**Further experiments.** Explore MoGe-2 + LingBot-Depth-v0.5 outputs as policy inputs or additional supervision. Compare against RGB/existing-teacher baselines under matched data and evaluation budgets.
+**机器人槽位与视觉角色适配 / Embodiment slots & camera roles**
+
+将右臂七关节与夹爪映射到 LingBot 具身槽位，头部视图对应 camera_top，右腕对应 camera_wrist_right。未记录的自由度和缺失视角以 mask 处理，避免将占位数值作为真实观测。
+
+Map seven right-arm joints and the gripper into LingBot embodiment slots, with head RGB as camera_top and the right wrist as camera_wrist_right. Mask unrecorded degrees of freedom and missing views instead of treating placeholders as measurements.
+
+**既有几何／视频教师蒸馏 / Existing geometry/video teacher distillation**
+
+保留 LingBot-VLA 原有冻结几何与视频教师，配置注意力层 LoRA 和所需可训练路由参数，准备双卡 FSDP 训练。通过短程教师损失、学习率核对和适配器精确重载检查训练链路，避免仅凭训练启动就判断方法有效。
+
+Retain LingBot-VLA’s original frozen geometry/video teachers, configure attention LoRA and required trainable router parameters, and prepare two-GPU FSDP training. Short teacher-loss runs, learning-rate checks and exact adapter reload validate the training path; successful startup alone does not establish efficacy.
+
+**独立深度估计与细化 / Independent depth estimation & refinement**
+
+冻结 MoGe-2 产生深度先验，再由 LingBot-Depth-v0.5 细化，用于头部与腕部视图的几何分析。当前输出是模型估计而非透明表面真值，也未替换原始训练教师。将该深度输入策略或用于额外蒸馏监督，作为后续进一步尝试。
+
+Frozen MoGe-2 produces a depth prior refined by LingBot-Depth-v0.5 for head/wrist geometry analysis. Outputs are model estimates, not transparent-surface ground truth, and do not replace the original training teachers. Policy inputs or extra distillation supervision from this route remain future experiments.
 
 </details>
 
-[Code](https://github.com/nnnn251111/r1arm-lingbot) · [Technical overview](https://nnnn251111.github.io/projects/lingbot.html)
+**当前进展与结果口径 / Current progress & result scope**
 
-### [SIM-VLA-RUA: source scenes to simulation](https://github.com/nnnn251111/SIM-VLA-RUA)
+未完待续：当前已完成数据审计、适配配置、教师辅助训练链路检查及独立深度分析；尚不宣称收敛策略、透明操作成功率或新增深度输入带来的收益。视频后续补充。
 
-Moving demonstrations between simulators requires more than converting file formats. Object articulations, contact geometry, robot frames, controller semantics and success conditions must all survive the transfer.
+To be continued: data auditing, adaptation recipes, teacher-assisted training-path checks and independent depth analysis are available. A converged policy, transparent-task success rate and gains from new depth inputs are not claimed. Video will follow.
 
-**Contribution.** Audited selected LIBERO data, reconstructed embedded source scenes, resolved assets and compared source/ManiSkill Panda TCP kinematics. Prepared collection and export entry points without treating source reconstruction as a completed simulator migration.
+**后续尝试 / Further experiments**
 
-**Technical emphasis.** Frame calibration is necessary for migration, but articulated objects, contacts and success conditions still need validation.
+完成更充分的策略训练与任务评估；在匹配数据和预算下，对照 RGB／既有教师与新增深度输入或监督的收益。
+
+Complete fuller policy training and task evaluation; compare RGB/existing-teacher baselines against new depth inputs or supervision with matched data and budgets.
+
+[代码 / Code](https://github.com/nnnn251111/r1arm-lingbot) · [技术介绍 / Technical overview](https://nnnn251111.github.io/projects/lingbot.html)
+
+### SimFoundry — 面向策略学习的仿真基础
+*Simulation foundations for policy learning*
+
+围绕 SIM-VLA-RUA 建立 LIBERO 源场景重建、资产解析、Panda 坐标标定与采集导出基础，为仿真中的 IL／VLA 基线及后续 RUA 尝试准备环境和数据。
+
+Build LIBERO source-scene reconstruction, asset resolution, Panda frame calibration and collection/export foundations in SIM-VLA-RUA for simulation IL/VLA baselines and later RUA studies.
+
+**关键工作：保留源任务、动作与坐标语义，将场景重建、可执行迁移、策略训练和 RUA 评估分阶段推进。**
+
+Key work: preserve source task, action and frame semantics while staging reconstruction, executable migration, policy training and RUA evaluation.
+
+![SimFoundry 中英文技术路线 / Bilingual technical route](assets/diagrams/simulation.png)
 
 <details>
-<summary>Technical route and current scope</summary>
+<summary>技术方案与关键实现 / Technical approach & key implementation</summary>
 
-![SIM-VLA-RUA technical route](assets/diagrams/simulation.png)
+**任务与示范数据基础 / Task & demonstration foundations**
 
-- **Select and audit source demonstrations:** Five LIBERO tasks retain all 50 original demonstrations each, for 250 source episodes. Task identities and integrity reports remain explicit. The source 20 Hz, 7-D relative OSC_POSE commands are not relabeled as R1Arm absolute joint targets or ManiSkill actions.
-- **Reconstruct source geometry:** The pipeline parses MuJoCo XML embedded in the demonstrations, resolves original meshes/textures and records initial body/geometry poses. Articulated objects such as drawers require their joint semantics to be preserved during a later SAPIEN migration.
-- **Calibrate the Panda frames:** Source Panda TCP forward kinematics is compared with ManiSkill Panda using matched joint samples. Per-task transforms and residuals are stored in manifests. These fits establish a coordinate comparison, not dynamic equivalence or correct contact behavior.
-- **Collection and model boundaries:** ManiSkill Panda planning/interactive collection and trajectory-to-LeRobot export entry points are included. Planner-dependent collection must pass its own smoke test. LeRobot-to-Dexbotic references preserve source actions and do not by themselves make the imported task executable in ManiSkill.
+选取五个 LIBERO 任务，保留每个任务 50 条原始示范，共 250 个源 episode，审计任务身份与数据结构。保留源 20 Hz、7 维相对 OSC_POSE 动作语义，不直接将其重命名为 R1Arm 绝对关节目标或 ManiSkill 控制量。
 
-**Current scope.** Source reports document asset resolution and Panda frame calibration. Runnable SAPIEN migration of the five tasks, contact/collision parity, reliable planner-based collection, matched model baselines and RUA evaluation remain incomplete.
+Retain 50 original demonstrations for each of five LIBERO tasks, totaling 250 source episodes, and audit task identity and structure. Preserve the source 20 Hz, 7-D relative OSC_POSE semantics rather than relabeling them as R1Arm absolute joint targets or ManiSkill actions.
 
-**Further experiments.** Complete executable scene/task migration and validate contacts, collisions and task success. Build baseline training/rollout evaluations before further RUA experiments.
+**源场景与资产重建 / Source-scene & asset reconstruction**
+
+解析示范内嵌 MuJoCo XML、网格与纹理，恢复物体初始位姿及几何关系。抽屉等关节物体的运动副、接触几何与任务约束须在后续 SAPIEN／ManiSkill 迁移中显式处理；可视化相似不等于物理行为等价。
+
+Parse embedded MuJoCo XML, meshes and textures to reconstruct initial poses and geometry. Articulated objects such as drawers require explicit joint, contact and task handling during SAPIEN/ManiSkill migration; visual similarity does not establish physical equivalence.
+
+**跨仿真器 Panda 坐标标定 / Cross-simulator Panda frame calibration**
+
+在匹配关节样本下比较源 Panda 与 ManiSkill Panda 的 TCP 正运动学，记录逐任务坐标变换与残差。该步骤解决坐标对齐，为后续迁移和采集提供基础；碰撞、接触与成功条件仍需独立验证。
+
+Compare source and ManiSkill Panda TCP forward kinematics on matched joint samples, recording per-task transforms and residuals. This establishes frame alignment for migration and collection; collision, contact and success conditions require separate validation.
+
+**采集导出与模型实验边界 / Collection/export & model experiment scope**
+
+准备 Panda 规划／交互采集及轨迹转 LeRobot 的入口，保留原始动作与元数据以便复核。可执行任务迁移、规划器稳定采集、基础 IL／VLA 训练及 rollout 评估分阶段验证，随后再开展 RUA；当前主要展示已完成的场景与数据准备。
+
+Prepare Panda planning/interactive collection and trajectory-to-LeRobot entry points, retaining source actions and metadata. Validate executable tasks, reliable planner collection, IL/VLA training and rollouts in stages before RUA. The current presentation emphasizes completed scene and data preparation.
 
 </details>
 
-[Code](https://github.com/nnnn251111/SIM-VLA-RUA) · [Technical overview](https://nnnn251111.github.io/projects/simulation.html)
+**当前进展与结果口径 / Current progress & result scope**
 
-## Working principles
+未完待续：已完成源场景／资产解析与 Panda 坐标标定等基础工作；五任务完整 SAPIEN 迁移、接触碰撞验证、稳定采集、匹配基线训练与 RUA 评估尚未完成。视频后续补充。
 
-- Keep measured state distinct from commanded action; preserve joint, camera, unit and timing conventions.
-- Reuse established model implementations and make robot-specific changes explicit.
-- Separate component validation, offline/service checks and physical-task evidence.
-- Present untried geometry, simulator-transfer and RUA ideas as further experiments.
+To be continued: source-scene/asset reconstruction and Panda frame calibration are available. Full five-task SAPIEN migration, contact/collision validation, reliable collection, matched baseline training and RUA evaluation remain incomplete. Video will follow.
+
+**后续尝试 / Further experiments**
+
+完成可执行场景、碰撞接触及成功条件验证，再构建可复现的数据集、IL／VLA 基线与 RUA 对照。
+
+Validate executable scenes, contacts/collisions and success conditions, then build reproducible datasets, IL/VLA baselines and RUA comparisons.
+
+[代码 / Code](https://github.com/nnnn251111/SIM-VLA-RUA) · [技术介绍 / Technical overview](https://nnnn251111.github.io/projects/simulation.html)
+
+## 工作方式 / Working principles
+
+**数据与控制共同定义策略 / Data and control define the policy**
+
+从相机与坐标映射到动作标签、归一化和执行频率，保持机器人含义一致。
+
+Preserve robot semantics across cameras, frames, action labels, normalization and execution timing.
+
+**感知增强须服务于动作 / Perception should support action**
+
+将目标辨识、跟踪与几何信息转化为可对照的策略输入或监督。
+
+Turn target selection, tracking and geometry into policy inputs or supervision that can be compared.
+
+**分层验证，明确进展 / Validate in stages**
+
+区分数据检查、离线对照、模型服务与真机任务结果；未完成的探索单独标明。
+
+Distinguish data checks, offline comparisons, service tests and physical task results; label unfinished research explicitly.
