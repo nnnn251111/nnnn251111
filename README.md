@@ -314,23 +314,3 @@ To be continued: source-scene/asset reconstruction and Panda frame calibration a
 Validate executable scenes, contacts/collisions and success conditions, then build reproducible datasets, IL/VLA baselines and RUA comparisons.
 
 [代码 / Code](https://github.com/nnnn251111/SIM-VLA-RUA) · [技术介绍 / Technical overview](https://nnnn251111.github.io/projects/simulation.html)
-
-## 工作方式 / Working principles
-
-**数据与控制共同定义策略 / Data and control define the policy**
-
-从相机与坐标映射到动作标签、归一化和执行频率，保持机器人含义一致。
-
-Preserve robot semantics across cameras, frames, action labels, normalization and execution timing.
-
-**感知增强须服务于动作 / Perception should support action**
-
-将目标辨识、跟踪与几何信息转化为可对照的策略输入或监督。
-
-Turn target selection, tracking and geometry into policy inputs or supervision that can be compared.
-
-**分层验证，明确进展 / Validate in stages**
-
-区分数据检查、离线对照、模型服务与真机任务结果；未完成的探索单独标明。
-
-Distinguish data checks, offline comparisons, service tests and physical task results; label unfinished research explicitly.
