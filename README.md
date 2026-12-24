@@ -26,6 +26,10 @@ I build the connection between human demonstrations and robot execution: teleope
 ### MotionBridge — 从人类动作到机器人示范
 *Human motion to robot demonstrations*
 
+**核心技术：Placo QP 约束 IK · DLS 回退求解 · 反馈轨迹整形 · 动作／状态同步记录**
+
+**Core methods:** Placo QP constrained IK · DLS fallback · Feedback trajectory shaping · Synchronized action/state recording
+
 面向 R1Arm 单／双臂操作，连接 XR 人体输入、约束运动学、平滑控制与同步示范数据，构建机器人学习的数据入口。
 
 A single- and dual-arm R1Arm workflow connecting XR input, constrained kinematics, smooth control and synchronized demonstrations for robot learning.
@@ -81,6 +85,10 @@ Extend latency, tracking and recovery comparisons under matched control settings
 
 ### PolicyFoundry — 从示范到具身策略
 *Demonstrations to embodied policies*
+
+**核心技术：IL／VLA 具身适配 · 全量／LoRA 微调 · 动作表征对齐 · 异步推理 · RTC 实时分块**
+
+**Core methods:** IL/VLA embodiment adaptation · Full / LoRA fine-tuning · Action-representation alignment · Asynchronous inference · Real-time chunking (RTC)
 
 围绕 IL 与 VLA 构建 R1Arm 数据适配、训练微调与真机部署流程，以 ACT、Diffusion Policy 和 π 系列等为方法实例，覆盖从基础操作到复杂物体干扰的场景。
 
@@ -144,6 +152,10 @@ Compare IL/VLA policies with fixed data splits, control settings and evaluation 
 ### QSπ — 语义锚定的机器人操作
 *Semantically grounded manipulation*
 
+**核心技术：终态锚定教师 · 逆向 episode 标签 · 候选 ID 选择 · SAM3 时序跟踪 · 前景保留与背景抑制**
+
+**Core methods:** Terminal-state anchored teacher · Reverse-episode labels · Candidate-ID selection · SAM3 temporal tracking · Foreground preservation / background suppression
+
 将任务语义转化为可跟踪的目标身份，通过候选分割、视觉语言选择与一致的视觉预处理，帮助策略在相似物体干扰下关注指定对象。
 
 Turn task semantics into a trackable object identity through candidate segmentation, vision-language selection and consistent visual preprocessing for manipulation among similar-looking distractors.
@@ -169,7 +181,7 @@ SAM3 前向跟踪选中目标和目的地，检查可见性与重关联唯一性
 
 SAM3 tracks the selected target and destination forward with visibility and unique-reassociation checks. Preserve target/destination pixels in the head view and multiply background brightness by 0.1; keep wrist RGB unchanged. Dataset preparation and deployment share preprocessing, recipe fingerprints and checkpoint-contract checks.
 
-**终态教师监督与因果部署 / Terminal-state teachers & causal deployment**
+**终态锚定教师与逆向 episode 标签 / Terminal-state anchored teachers & reverse-episode labels**
 
 利用逆向 episode 与演示终态信息构建离线教师标签，帮助确定目标身份和跟踪监督。部署端仅使用首帧、任务指令与可用参考信息完成选择，不将未来观测泄漏给在线选择器；教师监督与在线输入的边界保持明确。
 
@@ -205,6 +217,10 @@ Evaluate selection, tracking and execution under similar-object distractors, occ
 
 ### GeoBridge — 几何教师辅助的操作学习
 *Geometry-guided manipulation learning*
+
+**核心技术：几何／视频教师蒸馏 · LoRA／FSDP 适配 · MoGe-2 深度先验 · LingBot-Depth 深度细化**
+
+**Core methods:** Geometry/video teacher distillation · LoRA/FSDP adaptation · MoGe-2 depth priors · LingBot-Depth refinement
 
 面向将眉笔放入透明亚克力盒第二层的操作任务，开展 LingBot-VLA v2 的 R1Arm 适配与教师辅助训练，并建立独立的深度估计及细化分析链路。
 
@@ -247,9 +263,9 @@ Frozen MoGe-2 produces a depth prior refined by LingBot-Depth-v0.5 for head/wris
 
 **当前进展与结果口径 / Current progress & result scope**
 
-未完待续：当前已完成数据审计、适配配置、教师辅助训练链路检查及独立深度分析；尚不宣称收敛策略、透明操作成功率或新增深度输入带来的收益。视频后续补充。
+未完待续：当前已完成数据审计、适配配置、教师辅助训练链路检查及独立深度分析；尚不宣称收敛策略、透明操作成功率或新增深度输入带来的收益。演示视频见个人网站。
 
-To be continued: data auditing, adaptation recipes, teacher-assisted training-path checks and independent depth analysis are available. A converged policy, transparent-task success rate and gains from new depth inputs are not claimed. Video will follow.
+To be continued: data auditing, adaptation recipes, teacher-assisted training-path checks and independent depth analysis are available. A converged policy, transparent-task success rate and gains from new depth inputs are not claimed. See the personal website for supplied demonstration footage.
 
 **后续尝试 / Further experiments**
 
@@ -261,6 +277,10 @@ Complete fuller policy training and task evaluation; compare RGB/existing-teache
 
 ### SimFoundry — 面向策略学习的仿真基础
 *Simulation foundations for policy learning*
+
+**核心技术：LIBERO 源场景重建 · 资产与坐标解析 · Panda TCP 标定 · 数据采集与导出接口**
+
+**Core methods:** LIBERO source-scene reconstruction · Asset / frame resolution · Panda TCP calibration · Collection / export interfaces
 
 围绕 SIM-VLA-RUA 建立 LIBERO 源场景重建、资产解析、Panda 坐标标定与采集导出基础，为仿真中的 IL／VLA 基线及后续 RUA 尝试准备环境和数据。
 
